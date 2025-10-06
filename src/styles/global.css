@@ -1,0 +1,15 @@
+body {
+    font-family: "Noto Serif SC", "Georgia", serif;
+    background: #fafafa;
+    color: #333;
+    line-height: 1.6;
+    margin: 2rem auto;
+    max-width: 720px;
+  }
+  a {
+    color: #0077cc;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }

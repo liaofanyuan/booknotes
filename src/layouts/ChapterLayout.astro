@@ -1,0 +1,115 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const { frontmatter } = Astro.props;
+const { title, date, summary } = frontmatter;
+
+// 根据当前路径判断书籍
+const path = Astro.url.pathname;
+let bookTitle = "";
+let bookUrl = "";
+
+if (path.includes("/nvc/")) {
+  bookTitle = "非暴力沟通";
+  bookUrl = "/books/nvc";
+} else if (path.includes("/courage/")) {
+  bookTitle = "被讨厌的勇气";
+  bookUrl = "/books/courage";
+}
+---
+
+<BaseLayout title={`${title} - ${bookTitle}`}>
+  <nav class="breadcrumb">
+    <a href="/">← 主页</a>
+    <span class="separator">/</span>
+    <a href={bookUrl}>← {bookTitle}</a>
+  </nav>
+
+  <article class="chapter">
+    <header>
+      <h1>{title}</h1>
+      {summary && <p class="summary">{summary}</p>}
+      {date && <time class="date">{date}</time>}
+    </header>
+
+    <div class="content">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    margin-bottom: 2rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+  }
+
+  .breadcrumb a {
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover {
+    color: #111827;
+  }
+
+  .separator {
+    margin: 0 0.5rem;
+  }
+
+  .chapter {
+    max-width: 700px;
+  }
+
+  header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 0.5rem 0;
+    color: #111827;
+  }
+
+  .summary {
+    font-size: 1.125rem;
+    color: #6b7280;
+    margin: 0.5rem 0;
+    line-height: 1.6;
+  }
+
+  .date {
+    font-size: 0.875rem;
+    color: #9ca3af;
+  }
+
+  .content {
+    line-height: 1.8;
+    color: #374151;
+  }
+
+  .content :global(blockquote) {
+    border-left: 4px solid #e5e7eb;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    color: #6b7280;
+    font-style: italic;
+  }
+
+  .content :global(p) {
+    margin: 1rem 0;
+  }
+
+  .content :global(a) {
+    color: #111827;
+    text-decoration: underline;
+  }
+
+  .content :global(a:hover) {
+    color: #4b5563;
+  }
+</style>

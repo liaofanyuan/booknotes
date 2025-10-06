@@ -1,0 +1,83 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Chapter {
+  title: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  chapters: Chapter[];
+}
+
+const { title, chapters } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <nav class="breadcrumb">
+    <a href="/">← 返回主页</a>
+  </nav>
+  
+  <div class="chapter-list">
+    <h2>章节目录</h2>
+    <ul>
+      {chapters.map(chapter => (
+        <li>
+          <a href={chapter.url}>{chapter.title}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    margin-bottom: 2rem;
+  }
+
+  .breadcrumb a {
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover {
+    color: #111827;
+  }
+
+  .chapter-list {
+    max-width: 600px;
+  }
+
+  .chapter-list h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #111827;
+  }
+
+  .chapter-list ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .chapter-list li {
+    margin-bottom: 0.75rem;
+  }
+
+  .chapter-list a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    color: #111827;
+    transition: all 0.2s;
+  }
+
+  .chapter-list a:hover {
+    border-color: #9ca3af;
+    background: #f9fafb;
+    transform: translateX(4px);
+  }
+</style>

@@ -1,11 +1,63 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const books = [
+  {
+    title: "非暴力沟通",
+    url: "/books/nvc",
+    description: "学习如何进行有效的沟通，建立更好的人际关系"
+  },
+  {
+    title: "被讨厌的勇气",
+    url: "/books/courage",
+    description: "探索阿德勒心理学，找到生活的勇气"
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="我的读书笔记">
+  <div class="book-list">
+    {books.map(book => (
+      <a href={book.url} class="book-card">
+        <h2>{book.title}</h2>
+        <p>{book.description}</p>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .book-list {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 2rem auto 0;
+  }
+
+  .book-card {
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .book-card:hover {
+    border-color: #9ca3af;
+    background: #f9fafb;
+    transform: translateY(-2px);
+  }
+
+  .book-card h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+    color: #111827;
+  }
+
+  .book-card p {
+    margin: 0;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+</style>
